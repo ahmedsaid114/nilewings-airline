@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "NileWings - Part 1";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-5">NileWings</h1>
+    <p class="lead">Part 1: database structure, models, DbContext, migration, generic repository and Identity.</p>
+</div>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-warning">
+        <strong>The database is not reachable.</strong>
+        Run <code>Update-Database</code> from the Package Manager Console (or <code>dotnet ef database update</code>), then refresh this page.
+        <div class="small text-muted mt-2">@ViewBag.Error</div>
+    </div>
+}
+else
+{
+    <table class="table table-sm table-striped w-75 mx-auto">
+        <thead>
+            <tr><th>Table</th><th class="text-end">Rows</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var row in (List<(string Table, int Rows)>)ViewBag.Rows)
+            {
+                <tr><td>@row.Table</td><td class="text-end">@row.Rows</td></tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="text-center mt-4">
+    <a class="btn btn-primary" asp-area="Identity" asp-page="/Account/Register">Register</a>
+    <a class="btn btn-outline-primary" asp-area="Identity" asp-page="/Account/Login">Login</a>
+</div>
