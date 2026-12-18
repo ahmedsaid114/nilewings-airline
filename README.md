@@ -18,12 +18,46 @@ This repository is **part 1** of the EraaSoft .NET backend project: the database
 
 A plain-Arabic walkthrough of every part, written for the session where the code has to be explained, is in [`SHARH-AR.md`](SHARH-AR.md).
 
+## The ERD, Chen notation
+
+Rectangle = entity, oval = attribute, diamond = relationship, and the numbers on the lines are the cardinality. Underlined attributes are primary keys.
+
+**1. Overview: the main path through the system**
+
+![ERD overview](docs/erd/01-overview.png)
+
+**2. Users and loyalty**
+
+![ERD users and loyalty](docs/erd/02-users-and-loyalty.png)
+
+**3. Airports, routes and pricing**
+
+![ERD airports and pricing](docs/erd/03-airports-and-pricing.png)
+
+**4. Aircraft, seats and flight seat inventory**
+
+![ERD flights and seat inventory](docs/erd/04-flights-and-seat-inventory.png)
+
+**5. Bookings, passengers, tickets and payments**
+
+![ERD bookings and payments](docs/erd/05-bookings-and-payments.png)
+
 ## Tech stack
 
 - .NET 10 / ASP.NET Core MVC
 - Entity Framework Core 10 (SQL Server provider, LocalDB in development)
 - ASP.NET Core Identity with roles
 - Bootstrap 5 (from the MVC template)
+
+NuGet packages, all declared in `NileWings.Web/NileWings.Web.csproj`:
+
+| Package | Version | Used for |
+|---|---|---|
+| `Microsoft.AspNetCore.Identity.EntityFrameworkCore` | 10.0.16 | Identity stores on top of EF Core |
+| `Microsoft.AspNetCore.Identity.UI` | 10.0.16 | The Identity UI infrastructure the account pages build on |
+| `Microsoft.EntityFrameworkCore.SqlServer` | 10.0.16 | The SQL Server provider |
+| `Microsoft.EntityFrameworkCore.Design` | 10.0.16 | Design-time services for the migration |
+| `Microsoft.EntityFrameworkCore.Tools` | 10.0.16 | `Update-Database` / `dotnet ef` |
 
 ## Database
 
@@ -86,9 +120,10 @@ Create the database, either from Visual Studio (Package Manager Console):
 Update-Database
 ```
 
-or from a terminal:
+or from a terminal (the first line installs the EF Core CLI once, if you do not have it):
 
 ```bash
+dotnet tool install --global dotnet-ef
 dotnet ef database update --project NileWings.Web
 ```
 
